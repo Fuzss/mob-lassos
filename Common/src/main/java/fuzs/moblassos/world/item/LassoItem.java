@@ -8,6 +8,7 @@ import fuzs.puzzleslib.api.core.v1.Proxy;
 import fuzs.puzzleslib.api.event.v1.core.EventResultHolder;
 import fuzs.puzzleslib.api.init.v3.registry.LookupHelper;
 import net.minecraft.ChatFormatting;
+import net.minecraft.ResourceLocationException;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.Holder;
@@ -97,10 +98,22 @@ public class LassoItem extends Item {
         return !itemStack.getOrDefault(DataComponents.ENTITY_DATA, CustomData.EMPTY).isEmpty();
     }
 
+    public boolean hasStoredEntityType(ItemStack itemStack) {
+        return this.getStoredEntityType(itemStack) != null;
+    }
+
     @Nullable
     public EntityType<?> getStoredEntityType(ItemStack itemStack) {
         CustomData customData = itemStack.getOrDefault(DataComponents.ENTITY_DATA, CustomData.EMPTY);
-        return EntityType.by(customData.getUnsafe()).orElse(null);
+        return parseEntityType(customData.getUnsafe());
+    }
+
+    private static @Nullable EntityType<?> parseEntityType(CompoundTag tag) {
+        try {
+            return EntityType.by(tag).orElse(null);
+        } catch (ResourceLocationException exception) {
+            return null;
+        }
     }
 
     @Override
@@ -157,7 +170,7 @@ public class LassoItem extends Item {
     }
 
     private boolean releaseContentAt(CompoundTag tag, Level level, BlockPos pos, ItemStack itemStack) {
-        if (!level.isClientSide && !tag.isEmpty()) {
+        if (!level.isClientSide && this.hasStoredEntityType(itemStack)) {
             LassoMobHelper.removeTagKeys((ServerLevel) level, tag);
             return EntityType.create(tag, level).map((entity) -> {
 
@@ -243,12 +256,13 @@ public class LassoItem extends Item {
     @Override
     public void appendHoverText(ItemStack itemStack, TooltipContext context, List<Component> tooltipComponents, TooltipFlag tooltipFlag) {
         if (context != TooltipContext.EMPTY) {
-            if (this.hasStoredEntity(itemStack)) {
+            EntityType<?> entityType = this.getStoredEntityType(itemStack);
+            if (entityType != null) {
                 MutableComponent component = Component.translatable("gui.entity_tooltip.type",
-                        this.getStoredEntityType(itemStack).getDescription()
+                        entityType.getDescription()
                 );
                 tooltipComponents.add(component.withStyle(ChatFormatting.BLUE));
-            } else {
+            } else if (!this.hasStoredEntity(itemStack)) {
                 tooltipComponents.add(
                         Component.translatable(this.getDescriptionId() + ".desc").withStyle(ChatFormatting.GOLD));
             }

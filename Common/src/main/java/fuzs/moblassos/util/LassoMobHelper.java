@@ -62,7 +62,7 @@ public class LassoMobHelper {
 
     public static void removeTagKeys(ServerLevel level, CompoundTag compoundTag) {
         TAGS_TO_REMOVE.forEach(compoundTag::remove);
-        if (level.getEntity(compoundTag.getUUID(Entity.UUID_TAG)) != null) {
+        if (compoundTag.contains(Entity.UUID_TAG) && level.getEntity(compoundTag.getUUID(Entity.UUID_TAG)) != null) {
             // causes an issue with duplicate uuids when the lasso stack is copied in creative mode,
             // but we should not always remove the uuid as we rely on it for the villager contract
             compoundTag.remove(Entity.UUID_TAG);
