@@ -9,6 +9,7 @@ import fuzs.puzzleslib.api.core.v1.CommonAbstractions;
 import fuzs.puzzleslib.api.core.v1.Proxy;
 import fuzs.puzzleslib.api.event.v1.core.EventResultHolder;
 import net.minecraft.ChatFormatting;
+import net.minecraft.ResourceLocationException;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.nbt.CompoundTag;
@@ -95,10 +96,22 @@ public class LassoItem extends Item {
         return stack.hasTag() && stack.getTag().contains(TAG_STORED_ENTITY);
     }
 
+    public boolean hasStoredEntityType(ItemStack stack) {
+        return this.getStoredEntityType(stack) != null;
+    }
+
     @Nullable
     public EntityType<?> getStoredEntityType(ItemStack stack) {
-        if (!this.hasStoredEntity(stack)) return null;
-        return EntityType.by(stack.getTagElement(TAG_STORED_ENTITY)).orElse(null);
+        CompoundTag tag = stack.getTagElement(TAG_STORED_ENTITY);
+        return tag != null ? parseEntityType(tag) : null;
+    }
+
+    private static @Nullable EntityType<?> parseEntityType(CompoundTag tag) {
+        try {
+            return EntityType.by(tag).orElse(null);
+        } catch (ResourceLocationException exception) {
+            return null;
+        }
     }
 
     @Override
@@ -151,8 +164,8 @@ public class LassoItem extends Item {
         }
     }
 
-    private boolean releaseContentAt(CompoundTag tag, Level level, BlockPos pos, ItemStack stack) {
-        if (!level.isClientSide && !tag.isEmpty()) {
+    private boolean releaseContentAt(@Nullable CompoundTag tag, Level level, BlockPos pos, ItemStack stack) {
+        if (!level.isClientSide && tag != null && this.hasStoredEntityType(stack)) {
             LassoMobHelper.removeTagKeys((ServerLevel) level, tag);
             return EntityType.create(tag, level).map((entity) -> {
 
@@ -234,10 +247,11 @@ public class LassoItem extends Item {
 
     @Override
     public void appendHoverText(ItemStack stack, Level level, List<Component> tooltipComponents, TooltipFlag isAdvanced) {
-        if (this.hasStoredEntity(stack)) {
-            MutableComponent component = Component.translatable("gui.entity_tooltip.type", this.getStoredEntityType(stack).getDescription());
+        EntityType<?> entityType = this.getStoredEntityType(stack);
+        if (entityType != null) {
+            MutableComponent component = Component.translatable("gui.entity_tooltip.type", entityType.getDescription());
             tooltipComponents.add(component.withStyle(ChatFormatting.BLUE));
-        } else {
+        } else if (!this.hasStoredEntity(stack)) {
             tooltipComponents.add(Component.translatable(this.getDescriptionId() + ".desc").withStyle(ChatFormatting.GRAY));
             if (ModRegistry.EMERALD_LASSO_ITEM.isPresent() && this == ModRegistry.EMERALD_LASSO_ITEM.get()) {
                 tooltipComponents.add(Component.translatable(ModRegistry.CONTRACT_ITEM.get().getDescriptionId() + ".desc").withStyle(ChatFormatting.GRAY));

@@ -55,12 +55,12 @@ public class LassoMobHelper {
         return 1.0D + Shapes.collide(Direction.Axis.Y, box, iterable, -1.0D);
     }
 
-    public static void removeTagKeys(ServerLevel level, CompoundTag compoundTag) {
-        TAGS_TO_REMOVE.forEach(compoundTag::remove);
-        if (level.getEntity(compoundTag.getUUID(Entity.UUID_TAG)) != null) {
+    public static void removeTagKeys(ServerLevel level, CompoundTag tag) {
+        TAGS_TO_REMOVE.forEach(tag::remove);
+        if (tag.contains(Entity.UUID_TAG) && level.getEntity(tag.getUUID(Entity.UUID_TAG)) != null) {
             // causes an issue with duplicate uuids when the lasso stack is copied in creative mode,
             // but we should not always remove the uuid as we rely on it for the villager contract
-            compoundTag.remove(Entity.UUID_TAG);
+            tag.remove(Entity.UUID_TAG);
         }
     }
 }
