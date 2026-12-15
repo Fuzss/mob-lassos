@@ -1,6 +1,7 @@
 package fuzs.moblassos.common.data.client;
 
 import fuzs.moblassos.common.MobLassos;
+import fuzs.moblassos.common.init.ModEnchantments;
 import fuzs.moblassos.common.init.ModRegistry;
 import fuzs.moblassos.common.world.item.ContractItem;
 import fuzs.moblassos.common.world.item.LassoItem;
@@ -34,8 +35,8 @@ public class ModLanguageProvider extends AbstractLanguageProvider {
         this.add(ModRegistry.CONTRACT_ITEM.value(), "Contract");
         this.add(((ContractItem) ModRegistry.CONTRACT_ITEM.value()).getDescriptionComponent(),
                 "Allows picking-up villagers in an emerald lasso. Leveling up the villager increases the chance to accept.");
-        this.add(ModRegistry.HOLDING_ENCHANTMENT, "Holding");
-        this.add(ModRegistry.HOLDING_ENCHANTMENT, "desc", "Increases the time a lasso is able to hold a mob.");
+        this.add(ModEnchantments.HOLDING_ENCHANTMENT, "Holding");
+        this.add(ModEnchantments.HOLDING_ENCHANTMENT, "desc", "Increases the time a lasso is able to hold a mob.");
         this.add(LassoType.MOB_LASSO_FAILURE_KEY, "%s cannot be captured");
         this.add(LassoType.MOB_LASSO_CONTRACT_KEY, "%s must accept a contract first");
         this.add(LassoType.MOB_LASSO_HEALTH_KEY, "%s must be below %s health (currently %s)");

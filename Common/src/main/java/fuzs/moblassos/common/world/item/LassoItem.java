@@ -2,6 +2,7 @@ package fuzs.moblassos.common.world.item;
 
 import fuzs.moblassos.common.MobLassos;
 import fuzs.moblassos.common.config.ServerConfig;
+import fuzs.moblassos.common.init.ModEnchantments;
 import fuzs.moblassos.common.init.ModRegistry;
 import fuzs.puzzleslib.common.api.event.v1.core.EventResultHolder;
 import fuzs.puzzleslib.common.api.item.v2.EnchantingHelper;
@@ -318,7 +319,7 @@ public class LassoItem extends Item {
 
     public int getMaxHoldingTime(HolderLookup.Provider registries, ItemStack itemStack) {
         int time = this.type.getMaxHoldingTime();
-        Holder<Enchantment> enchantment = EnchantingHelper.lookup(registries, ModRegistry.HOLDING_ENCHANTMENT);
+        Holder<Enchantment> enchantment = EnchantingHelper.lookup(registries, ModEnchantments.HOLDING_ENCHANTMENT);
         int enchantmentLevel = EnchantmentHelper.getItemEnchantmentLevel(enchantment, itemStack);
         if (enchantmentLevel > 0) {
             time += (int) (time * enchantmentLevel * MobLassos.CONFIG.get(ServerConfig.class).holdingMultiplier);

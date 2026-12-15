@@ -4,7 +4,7 @@ import fuzs.moblassos.common.MobLassos;
 import fuzs.moblassos.common.init.ModRegistry;
 import fuzs.moblassos.common.world.item.LassoType;
 import fuzs.moblassos.neoforge.world.item.NeoForgeLassoItem;
-import fuzs.puzzleslib.common.api.init.v3.registry.RegistryManager;
+import fuzs.puzzleslib.common.api.init.v4.registrar.RegistryManager;
 import net.minecraft.core.Holder;
 import net.minecraft.world.item.Item;
 

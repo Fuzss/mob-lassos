@@ -26,7 +26,7 @@ import org.jspecify.annotations.Nullable;
 import java.util.*;
 
 public enum LassoType implements StringRepresentable {
-    GOLDEN(ModTags.CAPTURED_BY_GOLDEN_LASSO_ENTITY_TYPE_TAG, ModTags.NOT_CAPTURED_BY_GOLDEN_LASSO_ENTITY_TYPE_TAG) {
+    GOLDEN(ModTags.EntityTypes.CAPTURED_BY_GOLDEN_LASSO_ENTITY_TYPE_TAG, ModTags.EntityTypes.NOT_CAPTURED_BY_GOLDEN_LASSO_ENTITY_TYPE_TAG) {
         @Override
         OptionalInt getMaxHoldingTimeInSeconds() {
             return MobLassos.CONFIG.get(ServerConfig.class).goldenLasso.getMaxHoldingTime();
@@ -37,7 +37,7 @@ public enum LassoType implements StringRepresentable {
             return MobLassos.CONFIG.get(ServerConfig.class).goldenLasso.getAllMobs();
         }
     },
-    AQUATIC(ModTags.CAPTURED_BY_AQUATIC_LASSO_ENTITY_TYPE_TAG, ModTags.NOT_CAPTURED_BY_AQUATIC_LASSO_ENTITY_TYPE_TAG) {
+    AQUATIC(ModTags.EntityTypes.CAPTURED_BY_AQUATIC_LASSO_ENTITY_TYPE_TAG, ModTags.EntityTypes.NOT_CAPTURED_BY_AQUATIC_LASSO_ENTITY_TYPE_TAG) {
         @Override
         OptionalInt getMaxHoldingTimeInSeconds() {
             return MobLassos.CONFIG.get(ServerConfig.class).aquaticLasso.getMaxHoldingTime();
@@ -48,7 +48,7 @@ public enum LassoType implements StringRepresentable {
             return MobLassos.CONFIG.get(ServerConfig.class).aquaticLasso.getAllMobs();
         }
     },
-    DIAMOND(ModTags.CAPTURED_BY_DIAMOND_LASSO_ENTITY_TYPE_TAG, ModTags.NOT_CAPTURED_BY_DIAMOND_LASSO_ENTITY_TYPE_TAG) {
+    DIAMOND(ModTags.EntityTypes.CAPTURED_BY_DIAMOND_LASSO_ENTITY_TYPE_TAG, ModTags.EntityTypes.NOT_CAPTURED_BY_DIAMOND_LASSO_ENTITY_TYPE_TAG) {
         @Override
         OptionalInt getMaxHoldingTimeInSeconds() {
             return MobLassos.CONFIG.get(ServerConfig.class).diamondLasso.getMaxHoldingTime();
@@ -59,7 +59,7 @@ public enum LassoType implements StringRepresentable {
             return MobLassos.CONFIG.get(ServerConfig.class).diamondLasso.getAllMobs();
         }
     },
-    EMERALD(ModTags.CAPTURED_BY_EMERALD_LASSO_ENTITY_TYPE_TAG, ModTags.NOT_CAPTURED_BY_EMERALD_LASSO_ENTITY_TYPE_TAG) {
+    EMERALD(ModTags.EntityTypes.CAPTURED_BY_EMERALD_LASSO_ENTITY_TYPE_TAG, ModTags.EntityTypes.NOT_CAPTURED_BY_EMERALD_LASSO_ENTITY_TYPE_TAG) {
         @Override
         OptionalInt getMaxHoldingTimeInSeconds() {
             return MobLassos.CONFIG.get(ServerConfig.class).emeraldLasso.getMaxHoldingTime();
@@ -82,7 +82,7 @@ public enum LassoType implements StringRepresentable {
             return MobLassos.CONFIG.get(ServerConfig.class).emeraldLasso.getAllMobs();
         }
     },
-    HOSTILE(ModTags.CAPTURED_BY_HOSTILE_LASSO_ENTITY_TYPE_TAG, ModTags.NOT_CAPTURED_BY_HOSTILE_LASSO_ENTITY_TYPE_TAG) {
+    HOSTILE(ModTags.EntityTypes.CAPTURED_BY_HOSTILE_LASSO_ENTITY_TYPE_TAG, ModTags.EntityTypes.NOT_CAPTURED_BY_HOSTILE_LASSO_ENTITY_TYPE_TAG) {
         @Override
         OptionalInt getMaxHoldingTimeInSeconds() {
             return MobLassos.CONFIG.get(ServerConfig.class).hostileLasso.getMaxHoldingTime();
@@ -109,7 +109,7 @@ public enum LassoType implements StringRepresentable {
             return MobLassos.CONFIG.get(ServerConfig.class).hostileLasso.getAllMobs();
         }
     },
-    CREATIVE(null, ModTags.NOT_CAPTURED_BY_CREATIVE_LASSO_ENTITY_TYPE_TAG) {
+    CREATIVE(null, ModTags.EntityTypes.NOT_CAPTURED_BY_CREATIVE_LASSO_ENTITY_TYPE_TAG) {
         @Override
         OptionalInt getMaxHoldingTimeInSeconds() {
             return OptionalInt.empty();
@@ -117,7 +117,7 @@ public enum LassoType implements StringRepresentable {
 
         @Override
         boolean canCaptureMob(Mob mob) {
-            return !mob.is(ModTags.NOT_CAPTURED_BY_CREATIVE_LASSO_ENTITY_TYPE_TAG);
+            return !mob.is(ModTags.EntityTypes.NOT_CAPTURED_BY_CREATIVE_LASSO_ENTITY_TYPE_TAG);
         }
 
         @Override
@@ -177,7 +177,7 @@ public enum LassoType implements StringRepresentable {
 
     private boolean isCorrectOwner(Player player, Mob mob) {
         return !(mob instanceof OwnableEntity ownableEntity) || ownableEntity.getOwner() == null
-                || ownableEntity.getOwner().is(player);
+                || ownableEntity.getOwner() == player;
     }
 
     boolean canCaptureMob(Mob mob) {

@@ -5,26 +5,20 @@ import fuzs.moblassos.common.MobLassos;
 import fuzs.moblassos.common.world.item.ContractItem;
 import fuzs.puzzleslib.common.api.attachment.v4.DataAttachmentRegistry;
 import fuzs.puzzleslib.common.api.attachment.v4.DataAttachmentType;
-import fuzs.puzzleslib.common.api.init.v3.registry.ContentRegistrationHelper;
-import fuzs.puzzleslib.common.api.init.v3.registry.RegistryManager;
+import fuzs.puzzleslib.common.api.init.v4.registrar.RegistryManager;
 import fuzs.puzzleslib.common.api.network.v4.PlayerSet;
 import net.minecraft.core.Holder;
-import net.minecraft.core.HolderGetter;
 import net.minecraft.core.component.DataComponentType;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.Registries;
-import net.minecraft.data.worldgen.BootstrapContext;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
-import net.minecraft.resources.ResourceKey;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.util.Unit;
 import net.minecraft.world.entity.Entity;
-import net.minecraft.world.entity.EquipmentSlotGroup;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Rarity;
-import net.minecraft.world.item.enchantment.Enchantment;
 
 public class ModRegistry {
     static final RegistryManager REGISTRIES = RegistryManager.from(MobLassos.MOD_ID);
@@ -54,7 +48,6 @@ public class ModRegistry {
             () -> new Item.Properties().stacksTo(1));
     public static final Holder.Reference<CreativeModeTab> CREATIVE_MODE_TAB = REGISTRIES.registerCreativeModeTab(
             GOLDEN_LASSO_ITEM);
-    public static final ResourceKey<Enchantment> HOLDING_ENCHANTMENT = REGISTRIES.registerEnchantment("holding");
     public static final Holder.Reference<SoundEvent> LASSO_PICK_UP_SOUND_EVENT = REGISTRIES.registerSoundEvent(
             "item.lasso.pick_up");
     public static final Holder.Reference<SoundEvent> LASSO_RELEASE_SOUND_EVENT = REGISTRIES.registerSoundEvent(
@@ -66,20 +59,7 @@ public class ModRegistry {
             .build(MobLassos.id("villager_contract"));
 
     public static void bootstrap() {
-        ModTags.bootstrap();
-    }
-
-    public static void bootstrapEnchantments(BootstrapContext<Enchantment> context) {
-        HolderGetter<Item> itemLookup = context.lookup(Registries.ITEM);
-        ContentRegistrationHelper.registerEnchantment(context,
-                HOLDING_ENCHANTMENT,
-                Enchantment.enchantment(Enchantment.definition(itemLookup.getOrThrow(ModTags.LASSO_ENCHANTABLE_ITEM_TAG),
-                        5,
-                        3,
-                        Enchantment.dynamicCost(5, 8),
-                        Enchantment.dynamicCost(55, 8),
-                        2,
-                        EquipmentSlotGroup.MAINHAND)));
+        // NO-OP
     }
 
     public static Item.Properties lassoProperties() {

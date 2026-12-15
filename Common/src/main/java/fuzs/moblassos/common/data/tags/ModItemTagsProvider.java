@@ -16,13 +16,13 @@ public class ModItemTagsProvider extends AbstractTagsProvider<Item> {
 
     @Override
     public void addTags(HolderLookup.Provider provider) {
-        this.tag(ModTags.LASSOS_ITEM_TAG)
+        this.tag(ModTags.Items.LASSOS_ITEM_TAG)
                 .add(ModRegistry.GOLDEN_LASSO_ITEM,
                         ModRegistry.AQUATIC_LASSO_ITEM,
                         ModRegistry.DIAMOND_LASSO_ITEM,
                         ModRegistry.EMERALD_LASSO_ITEM,
                         ModRegistry.HOSTILE_LASSO_ITEM,
                         ModRegistry.CREATIVE_LASSO_ITEM);
-        this.tag(ModTags.LASSO_ENCHANTABLE_ITEM_TAG).addTag(ModTags.LASSOS_ITEM_TAG);
+        this.tag(ModTags.Items.LASSO_ENCHANTABLE_ITEM_TAG).addTag(ModTags.Items.LASSOS_ITEM_TAG);
     }
 }

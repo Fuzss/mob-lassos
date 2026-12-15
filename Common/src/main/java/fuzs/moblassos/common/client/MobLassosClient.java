@@ -8,9 +8,10 @@ import fuzs.moblassos.common.init.ModRegistry;
 import fuzs.moblassos.common.world.item.ContractItem;
 import fuzs.moblassos.common.world.item.LassoItem;
 import fuzs.puzzleslib.common.api.client.core.v1.ClientModConstructor;
-import fuzs.puzzleslib.common.api.client.core.v1.context.ItemModelsContext;
+import fuzs.puzzleslib.common.api.client.core.v1.context.BuiltInClientContentContext;
 import fuzs.puzzleslib.common.api.client.gui.v2.tooltip.ItemTooltipRegistry;
 import net.minecraft.ChatFormatting;
+import net.minecraft.client.core.registries.ClientRegistries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.world.entity.player.Player;
@@ -67,8 +68,8 @@ public class MobLassosClient implements ClientModConstructor {
     }
 
     @Override
-    public void onRegisterItemModels(ItemModelsContext context) {
-        context.registerConditionalItemModelProperty(MobLassos.id("lasso/filled"), LassoFilled.MAP_CODEC);
-        context.registerItemTintSource(MobLassos.id("lasso"), Lasso.MAP_CODEC);
+    public void onRegisterBuiltInClientContent(BuiltInClientContentContext context) {
+        context.register(ClientRegistries.CONDITIONAL_ITEM_MODEL_PROPERTY_TYPE, "lasso/filled", LassoFilled.MAP_CODEC);
+        context.register(ClientRegistries.ITEM_TINT_SOURCE_TYPE, "lasso", Lasso.MAP_CODEC);
     }
 }

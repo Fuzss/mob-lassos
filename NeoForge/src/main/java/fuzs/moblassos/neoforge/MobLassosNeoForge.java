@@ -5,7 +5,7 @@ import fuzs.moblassos.common.data.ModRecipeProvider;
 import fuzs.moblassos.common.data.tags.ModEnchantmentTagsProvider;
 import fuzs.moblassos.common.data.tags.ModEntityTypeTagsProvider;
 import fuzs.moblassos.common.data.tags.ModItemTagsProvider;
-import fuzs.moblassos.common.init.ModRegistry;
+import fuzs.moblassos.common.init.ModEnchantments;
 import fuzs.moblassos.neoforge.init.NeoForgeModRegistry;
 import fuzs.puzzleslib.common.api.core.v1.ModConstructor;
 import fuzs.puzzleslib.neoforge.api.data.v3.core.DataProviderBuilder;
@@ -19,7 +19,7 @@ public class MobLassosNeoForge {
         NeoForgeModRegistry.bootstrap();
         ModConstructor.construct(MobLassos.MOD_ID, MobLassos::new);
         DataProviderBuilder.of(MobLassos.MOD_ID)
-                .addWorldBootstrap(Registries.ENCHANTMENT, ModRegistry::bootstrapEnchantments)
+                .addWorldBootstrap(Registries.ENCHANTMENT, ModEnchantments::bootstrap)
                 .addProvider(ModEntityTypeTagsProvider::new)
                 .addProvider(ModItemTagsProvider::new)
                 .addProvider(ModEnchantmentTagsProvider::new)

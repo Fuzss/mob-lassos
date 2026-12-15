@@ -21,7 +21,7 @@ public class ModEntityTypeTagsProvider extends AbstractTagsProvider<EntityType<?
         for (LassoType type : LassoType.VALUES) {
             if (type.capturedBy != null) {
                 AbstractTagAppender<EntityType<?>> tag = this.tag(type.capturedBy);
-                if (type.capturedBy == ModTags.CAPTURED_BY_EMERALD_LASSO_ENTITY_TYPE_TAG) {
+                if (type.capturedBy == ModTags.EntityTypes.CAPTURED_BY_EMERALD_LASSO_ENTITY_TYPE_TAG) {
                     tag.add(EntityTypeIds.VILLAGER, EntityTypeIds.WANDERING_TRADER);
                 }
             }
